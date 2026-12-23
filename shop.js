@@ -18,6 +18,8 @@
 (function () {
   "use strict";
 
+  const Season = typeof module !== "undefined" && module.exports ? require("./season.js") : window.NSSeason;
+
   // ───────────────────────────────────
   // TUNING — everything about prices, odds and refunds lives here.
   // Daily quests pay 5 coins each (3 per day).
@@ -45,6 +47,9 @@
   const MIN_FRAMES_PER_CRATE = 10;
 
   const CRATES = [
+    // season: "xmas" crates are listed and sold in December only; frames already won stay usable all year.
+    { id: "av_xmas", kind: "avatar", tier: 2, season: "xmas", name: "Stocking Crate", accent: "#FF4757", blurb: "December only. Candy, holly and starlight." },
+    { id: "gf_xmas", kind: "game",   tier: 2, season: "xmas", name: "Sleigh Crate",   accent: "#3DDC84", blurb: "December only. Wrapping paper and winter fire." },
     { id: "av_foundry",   kind: "avatar", tier: 1, name: "Foundry Crate",        accent: "#E3A15B", blurb: "Forged metals, cut gems and live embers." },
     { id: "av_neon",      kind: "avatar", tier: 2, name: "Neon District Crate",  accent: "#00F0FF", blurb: "Wired-up rings that hum, glitch and overclock." },
     { id: "av_celestial", kind: "avatar", tier: 3, name: "Celestial Crate",      accent: "#C77DFF", blurb: "Moons, auroras and things beyond the sky." },
@@ -98,6 +103,18 @@
     { id: "seraph",       name: "Seraph",        crate: "av_celestial", rarity: "epic",      c1: "#FFFDF0", c2: "#FFD97A", glow: "rgba(255,240,190,.8)",  ring: "repeating-conic-gradient(#FFFDF0 0deg 8deg,#FFD97A 8deg 16deg,#0D0B12 16deg 24deg)", spin: 9, pulse: 2.4, w: 4 },
     { id: "void_crown",   name: "Void Crown",    crate: "av_celestial", rarity: "legendary", c1: "#C77DFF", c2: "#FFD700", glow: "rgba(170,90,255,.75)",  ring: "conic-gradient(#2a0a4a,#C77DFF,#FFD700,#C77DFF,#2a0a4a)", spin: 4, pulse: 2, w: 4 },
     { id: "event_horizon",name: "Event Horizon", crate: "av_celestial", rarity: "legendary", c1: "#7A2BFF", c2: "#000000", glow: "rgba(150,80,255,.9)",   ring: "conic-gradient(#000 0%,#000 30%,#7A2BFF 50%,#FFFFFF 58%,#7A2BFF 66%,#000 82%)", spin: 2.2, pulse: 1.8, w: 5 },
+
+    // ── Stocking Crate (December) ──
+    { id: "xm_candy", name: "Candy Cane", crate: "av_xmas", rarity: "common", c1: "#FF4757", c2: "#FFFFFF", glow: "rgba(255,71,87,.6)", ring: "repeating-conic-gradient(#E3263A 0deg 18deg,#FFF 18deg 36deg)" },
+    { id: "xm_holly", name: "Holly Leaf", crate: "av_xmas", rarity: "common", c1: "#2E9E5B", c2: "#C8273A", glow: "rgba(46,158,91,.6)", ring: "conic-gradient(#2E9E5B 0 30%,#C8273A 30% 37%,#1B6B3C 37% 80%,#C8273A 80% 87%,#2E9E5B 87%)" },
+    { id: "xm_snowball", name: "Snowball", crate: "av_xmas", rarity: "common", c1: "#FFFFFF", c2: "#A9C9E8", glow: "rgba(255,255,255,.6)", ring: "linear-gradient(135deg,#FFF,#A9C9E8)" },
+    { id: "xm_mint", name: "Peppermint Swirl", crate: "av_xmas", rarity: "uncommon", c1: "#FF4757", c2: "#FFFFFF", glow: "rgba(255,71,87,.6)", ring: "repeating-conic-gradient(#FFF 0deg 25deg,#E3263A 45deg 70deg,#FFF 90deg)", spin: 6 },
+    { id: "xm_pine", name: "Evergreen", crate: "av_xmas", rarity: "uncommon", c1: "#3DDC84", c2: "#0B4A2A", glow: "rgba(61,220,132,.6)", ring: "repeating-conic-gradient(#3DDC84 0deg 6deg,#0B4A2A 6deg 20deg)", spin: 16 },
+    { id: "xm_bells", name: "Sleigh Bells", crate: "av_xmas", rarity: "uncommon", c1: "#FFD700", c2: "#8A6B00", glow: "rgba(255,215,0,.6)", ring: "conic-gradient(#FFF3B0,#B8860B,#FFD700,#8A6B00,#FFF3B0)", pulse: 2 },
+    { id: "xm_lights", name: "Fairy Lights", crate: "av_xmas", rarity: "rare", c1: "#FFD700", c2: "#3DDC84", glow: "rgba(255,215,0,.6)", ring: "repeating-conic-gradient(#FF4757 0deg 10deg,#0A1C15 10deg 22deg,#FFD700 22deg 32deg,#0A1C15 32deg 45deg,#3DDC84 45deg 55deg,#0A1C15 55deg 67deg,#5DA9FF 67deg 77deg,#0A1C15 77deg 90deg)", spin: 12, w: 4 },
+    { id: "xm_rednose", name: "Red Nose", crate: "av_xmas", rarity: "rare", c1: "#FF2E3F", c2: "#7A0012", glow: "rgba(255,46,63,.6)", ring: "conic-gradient(#FF8A94,#FF2E3F,#7A0012,#FF2E3F,#FF8A94)", beat: 1.4 },
+    { id: "xm_wreath", name: "Midnight Wreath", crate: "av_xmas", rarity: "epic", c1: "#2E9E5B", c2: "#FFD700", glow: "rgba(46,158,91,.6)", ring: "conic-gradient(#0B4A2A,#2E9E5B,#C8273A,#2E9E5B,#FFD700,#0B4A2A)", spin: 8, pulse: 2.6, w: 4 },
+    { id: "xm_northstar", name: "North Star", crate: "av_xmas", rarity: "legendary", c1: "#FFF3B0", c2: "#5DA9FF", glow: "rgba(255,243,176,.6)", ring: "conic-gradient(#0B1C3A 0%,#0B1C3A 45%,#5DA9FF 68%,#FFF3B0 88%,#FFF 96%,#0B1C3A 100%)", spin: 2.4, pulse: 1.8, w: 5 },
   ];
 
   // ── Game frames (drawn around the game thumbnail buttons) ──
@@ -162,6 +179,18 @@
     { id: "starlight",     name: "Starlight",       crate: "gf_mythic", rarity: "epic",      w: 7, bg: "linear-gradient(135deg,#0B1030,#1B1F5C 50%,#0B1030)", glow: "rgba(120,140,255,.5)", ...fxTwinkle("#FFFFFF", 1.5) },
     { id: "dragon_scale",  name: "Dragon Scale",    crate: "gf_mythic", rarity: "legendary", w: 9, bg: "repeating-conic-gradient(rgba(0,0,0,.32) 0deg 90deg,rgba(0,0,0,0) 90deg 180deg),conic-gradient(from var(--gf-a),#FF3B1D,#7A0A00,#FFB300,#7A0A00,#FF3B1D)", size: "14px 14px,100% 100%", anim: "spin", dur: 5, glow: "rgba(255,90,20,.75)", ...fxSheen(2.8) },
     { id: "cosmic_rift",   name: "Cosmic Rift",     crate: "gf_mythic", rarity: "legendary", w: 8, bg: "conic-gradient(from var(--gf-a),#0A0420,#7B2CFF,#00F0FF,#FF2BD6,#0A0420)", anim: "spin", dur: 3.5, glow: "rgba(123,44,255,.8)", ...fxTwinkle("#FFFFFF", 1.2) },
+
+    // ── Sleigh Crate (December) ──
+    { id: "xg_wrap",   name: "Candy Stripe",    crate: "gf_xmas", rarity: "common",    w: 6, bg: "repeating-linear-gradient(45deg,#E3263A 0px 8px,#FFF 8px 16px)", glow: "rgba(227,38,58,.4)" },
+    { id: "xg_knit",   name: "Knit Sweater", flat: true, crate: "gf_xmas", rarity: "common", w: 8, bg: "repeating-conic-gradient(#B3202F 0deg 90deg,#F6F1E4 90deg 180deg)", size: "8px 8px", glow: "rgba(0,0,0,0)" },
+    { id: "xg_pine",   name: "Pine Bough",      crate: "gf_xmas", rarity: "common",    w: 7, bg: "repeating-linear-gradient(120deg,#1B6B3C 0px 5px,#0B4A2A 5px 9px,#2E9E5B 9px 11px)", glow: "rgba(46,158,91,.35)" },
+    { id: "xg_cane",   name: "Candy Chase",     crate: "gf_xmas", rarity: "uncommon",  w: 6, bg: tint("#FFF"), glow: "rgba(255,71,87,.45)", fxbg: "repeating-linear-gradient(45deg,#E3263A 0px 8px,#FFF 8px 16px)", fxanim: "Hazard", fxdur: 1.6 },
+    { id: "xg_gift",   name: "Gift Wrap",       crate: "gf_xmas", rarity: "uncommon",  w: 8, bg: "linear-gradient(135deg,#C8273A,#7A0F1E 50%,#C8273A)", glow: "rgba(200,39,58,.45)", ...fxStuds("#FFD700") },
+    { id: "xg_frost",  name: "Snowfall Window", crate: "gf_xmas", rarity: "uncommon",  w: 7, bg: "linear-gradient(135deg,#6D93B8,#1F3A5F 55%,#6D93B8)", glow: "rgba(169,201,232,.45)", ...fxTwinkle("#FFFFFF", 2.4) },
+    { id: "xg_lights", name: "String Lights",   crate: "gf_xmas", rarity: "rare",      w: 8, bg: "linear-gradient(135deg,#10261D,#1B6B3C,#10261D)", glow: "rgba(255,215,0,.45)", ...fxTwinkle("#FFD700", 1.3) },
+    { id: "xg_hearth", name: "Fireside",        crate: "gf_xmas", rarity: "rare",      w: 7, bg: "linear-gradient(0deg,#FF6A00,#7A1F00 55%,#2A0E05)", glow: "rgba(255,106,0,.55)", ...fxFlicker("rgba(255,170,60,.55)", 1.9) },
+    { id: "xg_polar",  name: "Polar Lights",    crate: "gf_xmas", rarity: "epic",      w: 7, bg: "linear-gradient(90deg,#0B4A2A,#3DDC84,#5DA9FF,#E3263A,#0B4A2A)", anim: "slide", dur: 6, glow: "rgba(61,220,132,.55)", ...fxSheen(3.2) },
+    { id: "xg_star",   name: "Christmas Star",  crate: "gf_xmas", rarity: "legendary", w: 8, bg: "conic-gradient(from var(--gf-a),#C8273A,#FFD700,#FFF6C2,#2E9E5B,#C8273A)", anim: "spin", dur: 4, glow: "rgba(255,215,0,.75)", ...fxSheen(2.6) },
   ];
 
   const KINDS = {
@@ -199,6 +228,7 @@
 
   const core = {
     cosPath: (user) => "users/" + user + "/cosmetics",
+    inSeason: (crate, now) => !crate.season || Season.isChristmas(now),
 
     // Only frames that exist in the catalog AND are owned count as equipped.
     sanitize(raw) {
@@ -279,10 +309,11 @@
     // Open one crate:
     //  1) deduct the price atomically,  2) roll,  3) claim ownership atomically,
     //  4) duplicate -> partial refund;  any failure after step 1 refunds in full.
-    async open(db, user, crateId, rng) {
+    async open(db, user, crateId, rng, now) {
       const crate = findCrate(crateId);
       if (!user)  return { ok: false, reason: "login" };
       if (!crate) return { ok: false, reason: "unknown" };
+      if (!core.inSeason(crate, now)) return { ok: false, reason: "out_of_season" };
       const price = priceOf(crate);
       const xpRef = db.ref("users/" + user + "/xp");
       const credit = (n) => xpRef.transaction(c => (typeof c === "number" && isFinite(c) ? c : 0) + n);
@@ -378,27 +409,26 @@
 img.ns-af { box-shadow: 0 0 0 2px var(--af-c1), 0 0 0 4px var(--af-c2), 0 0 10px var(--af-glow); }
 @keyframes nsAfSpin    { to { transform: rotate(360deg); } }
 @keyframes nsAfPulse   { 0%,100% { opacity: .6; } 50% { opacity: 1; } }
-@keyframes nsAfGlow    { 0%,100% { box-shadow: 0 0 0 1px #0D0B12, 0 0 5px 0 var(--af-glow); } 50% { box-shadow: 0 0 0 1px #0D0B12, 0 0 17px 3px var(--af-glow); } }
 @keyframes nsAfBeat    { 0%,100% { transform: scale(1); } 14% { transform: scale(1.09); } 28% { transform: scale(1); } 42% { transform: scale(1.06); } 56% { transform: scale(1); } }
 @keyframes nsAfFlicker { 0%,100% { opacity: 1; } 8% { opacity: .35; } 10% { opacity: 1; } 52% { opacity: .55; } 54% { opacity: 1; } 78% { opacity: .3; } 80% { opacity: 1; } }
 
 /* ── game frames: set on <html data-gfv> for the real buttons, on .ns-gf-prev in the shop ── */
-@property --gf-p { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
-@property --gf-a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
-@keyframes nsGfSlide   { from { --gf-p: 0%; } to { --gf-p: 100%; } }
-@keyframes nsGfSpin    { to { --gf-a: 360deg; } }
-@keyframes nsGfSheen   { 0% { background-position: 100% 0; } 55%,100% { background-position: 0 0; } }
+@keyframes nsGfSlide   { from { transform: translateX(0); } to { transform: translateX(-66.6667%); } }
+@keyframes nsGfSpin    { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+@keyframes nsGfSheen   { 0% { transform: translateX(-66.6667%); } 55%,100% { transform: translateX(0); } }
 @keyframes nsGfTwinkle { 0%,100% { opacity: .2; } 50% { opacity: 1; } }
-@keyframes nsGfPulse   { 0%,100% { opacity: 0; } 50% { opacity: .85; } }
+@keyframes nsGfPulseFx { 0%,100% { opacity: 0; } 50% { opacity: .85; } }
 @keyframes nsGfFlicker { 0%,100% { opacity: .15; } 6% { opacity: .9; } 9% { opacity: .2; } 40% { opacity: .5; } 44% { opacity: .1; } 70% { opacity: .8; } 74% { opacity: .25; } }
-@keyframes nsGfHazard  { from { background-position: 0 0; } to { background-position: 22.627px 0; } }
+@keyframes nsGfHazard  { from { transform: translateX(0); } to { transform: translateX(22.627px); } }
 
-html[data-gfv] .game-button::before, .ns-gf-prev::before {
-  content: ""; position: absolute; inset: calc(-1 * var(--gf-w, 0px)); padding: var(--gf-w, 0px);
+.ns-gf-ring { display: none; }
+html[data-gfv] .game-button > .ns-gf-ring, .ns-gf-prev > .ns-gf-ring {
+  display: block; position: absolute; inset: calc(-1 * var(--gf-w, 0px)); padding: var(--gf-w, 0px); overflow: hidden;
   border-radius: var(--r-md, 12px); pointer-events: none; z-index: 3;
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
 }
+.ns-gf-ring > i { position: absolute; inset: 0; }
 html[data-gfv] .game-button img, html[data-gfv] .game-button .no-thumb, html[data-gfv] .game-button::after {
   border-radius: max(0px, calc(var(--r-md, 12px) - var(--gf-w, 0px))) !important;
 }
@@ -410,29 +440,33 @@ html[data-gfv] .game-button img, html[data-gfv] .game-button .no-thumb, html[dat
 .ns-gf-lbl { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 4px 3px; text-align: center;
   font: 600 calc(var(--pw, 84px) * .09) / 1.2 'Cinzel', serif; letter-spacing: .4px; color: #F0E6CA; }
 @media (prefers-reduced-motion: reduce) {
-  .ns-af, .ns-af::before, html[data-gfv] .game-button, html[data-gfv] .game-button::before, .ns-gf-prev, .ns-gf-prev::before { animation: none !important; }
+  .ns-af, .ns-af::before, .ns-gf-ring > i { animation: none !important; }
 }
-.ns-reel .ns-af::before, .ns-reel .ns-gf-prev, .ns-reel .ns-gf-prev::before { animation-play-state: paused !important; }
+.ns-reel .ns-af::before, .ns-reel .ns-gf-ring > i { animation-play-state: paused !important; }
+/* nothing animates off screen, or behind the game viewer / shop */
+.ns-off::before, .ns-off > .ns-gf-ring > i, html.ns-still .game-button > .ns-gf-ring > i,
+html.ns-still .ns-af:not(#ns-shop-overlay *)::before { animation-play-state: paused !important; }
 `;
 
     AVATAR_FRAMES.forEach(f => {
       css += `[data-af="${f.id}"] { --af-ring:${f.ring}; --af-c1:${f.c1}; --af-c2:${f.c2}; --af-glow:${f.glow}; --af-w:${f.w || 3}px; }\n`;
       const an = avatarAnim(f);
       if (an) css += `.ns-af[data-af="${f.id}"]::before { animation:${an}; }\n`;
-      if (f.pulse) css += `.ns-af.ns-af[data-af="${f.id}"]:not(img) { animation:nsAfGlow ${f.pulse}s ease-in-out infinite; }\n`;
     });
 
     // Light from the top-left edge, shade at the bottom: reads as a raised, cut frame instead of a flat stroke.
     const BEVEL = "linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 42%,rgba(0,0,0,.3))";
     GAME_FRAMES.forEach(f => {
       const sel  = `html[data-gfv="${f.id}"] .game-button, .ns-gf-prev[data-gfv="${f.id}"]`;
-      const selB = `html[data-gfv="${f.id}"] .game-button::before, .ns-gf-prev[data-gfv="${f.id}"]::before`;
+      const ring = `html[data-gfv="${f.id}"] .game-button > .ns-gf-ring, .ns-gf-prev[data-gfv="${f.id}"] > .ns-gf-ring`;
+      const part = (cls, pseudo = "") => ring.split(", ").map(x => x + " > ." + cls + pseudo).join(", ");
       const selH = `html[data-gfv="${f.id}"] .game-button:hover`;
       const slide = f.anim === "slide";
       const size = f.size || (slide ? "300% 100%" : "100% 100%");
-      const pos  = f.pos  || (slide ? "var(--gf-p) 50%" : "0 0");
+      const pos  = f.pos  || "0 0";
+      const still = f.bg.replace("var(--gf-a)", "0deg"); // the button paints once; motion lives in the ring layers
       const fill = "linear-gradient(var(--gf-fill,#141219),var(--gf-fill,#141219)) padding-box";
-      const layers = f.flat ? [fill, `${f.bg} border-box`] : [fill, BEVEL + " border-box", `${f.bg} border-box`];
+      const layers = f.flat ? [fill, `${still} border-box`] : [fill, BEVEL + " border-box", `${still} border-box`];
       const sizes  = f.flat ? `100% 100%,${size}` : `100% 100%,100% 100%,${size}`;
       const poss   = f.flat ? `0 0,${pos}` : `0 0,0 0,${pos}`;
       const halo   = `color-mix(in srgb, ${f.glow} 45%, transparent)`;
@@ -440,15 +474,23 @@ html[data-gfv] .game-button img, html[data-gfv] .game-button .no-thumb, html[dat
         + `background:${layers.join(",")} !important;`
         + `background-size:${sizes} !important;background-position:${poss} !important;`
         + `box-shadow:0 0 0 1px rgba(8,6,12,.75),0 0 14px ${f.glow},0 0 32px ${halo} !important;`;
-      if (f.anim) base += `animation:${slide ? "nsGfSlide" : "nsGfSpin"} ${f.dur || 6}s linear infinite${slide ? " alternate" : ""};`;
       css += `${sel} { ${base} }\n`;
       css += `${selH} { box-shadow: 0 14px 34px rgba(0,0,0,.6), 0 0 0 1px rgba(8,6,12,.75), 0 0 26px ${f.glow}, 0 0 44px ${halo} !important; }\n`;
       const fxbg = f.fxbg || (f.fxstud ? studs(f.fxstud, f.w) : f.fxdots ? dots(f.fxdots, f.w) : "");
+      if (slide) css += `${part("gf-m")} { right:auto; width:300%; background:${f.bg}; animation:nsGfSlide ${f.dur || 6}s linear infinite alternate; }\n`;
+      if (f.anim === "spin") {
+        const at = f.bg.indexOf("conic-gradient(from var(--gf-a)");
+        const texture = f.bg.slice(0, at).replace(/,\s*$/, "");
+        css += `${part("gf-m")} { inset:auto; left:50%; top:50%; width:200%; aspect-ratio:1; background:${f.bg.slice(at).replace("var(--gf-a)", "0deg")}; transform:translate(-50%,-50%); animation:nsGfSpin ${f.dur || 6}s linear infinite; }\n`;
+        if (texture) css += `${part("gf-b")} { background:${texture}; background-size:${size.split(",")[0]}; }\n`;
+      }
+      if (f.anim && !f.flat) css += `${part("gf-b", "::after")} { content:""; position:absolute; inset:0; background:${BEVEL}; }\n`;
       if (fxbg) {
         let fx = `background:${fxbg};`;
-        if (f.fxsize) fx += `background-size:${f.fxsize};`;
-        if (f.fxanim) fx += `animation:nsGf${f.fxanim} ${f.fxdur || 3}s ${f.fxanim === "Sheen" || f.fxanim === "Hazard" ? "linear" : "ease-in-out"} infinite;`;
-        css += `${selB} { ${fx} }\n`;
+        if (f.fxanim === "Sheen") fx += "right:auto;width:300%;";
+        if (f.fxanim === "Hazard") fx += "left:-22.627px;";
+        if (f.fxanim) fx += `animation:nsGf${f.fxanim === "PulseFx" ? "PulseFx" : f.fxanim} ${f.fxdur || 3}s ${f.fxanim === "Sheen" || f.fxanim === "Hazard" ? "linear" : "ease-in-out"} infinite;`;
+        css += `${part("gf-f")} { ${fx} }\n`;
       }
     });
 
@@ -622,7 +664,40 @@ html[data-gfv] .game-button img, html[data-gfv] .game-button .no-thumb, html[dat
   const otherCache = new Map(); // username -> { t, p: Promise<{avatarFrame}> }
   const OTHER_TTL = 60000;
 
+  const onScreen = typeof IntersectionObserver === "function" ? new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.target.isConnected) { onScreen.unobserve(e.target); return; }
+      e.target.classList.toggle("ns-off", !e.isIntersecting);
+    });
+  }, { rootMargin: "80px" }) : null;
+
+  function addRing(node) {
+    if (node.querySelector(":scope > .ns-gf-ring")) return;
+    const ring = el("span", { class: "ns-gf-ring", "aria-hidden": "true" });
+    ["gf-m", "gf-b", "gf-f"].forEach(c => ring.appendChild(el("i", { class: c })));
+    node.appendChild(ring);
+    if (onScreen) onScreen.observe(node);
+  }
+
+  function watchFrames() {
+    const SEL = ".game-button, .ns-gf-prev";
+    const scan = (n) => { if (n.matches(SEL)) addRing(n); n.querySelectorAll(SEL).forEach(addRing); };
+    new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) scan(n); })))
+      .observe(document.body, { childList: true, subtree: true });
+    scan(document.body);
+
+    const viewer = document.getElementById("game-viewer");
+    const still = () => document.documentElement.classList.toggle("ns-still",
+      !!(viewer && viewer.style.display === "flex") || !!(overlay && overlay.classList.contains("open")));
+    const mo = new MutationObserver(still);
+    if (viewer) mo.observe(viewer, { attributes: true, attributeFilter: ["style"] });
+    buildModal();
+    mo.observe(overlay, { attributes: true, attributeFilter: ["class"] });
+    still();
+  }
+
   function setAvatarFrame(el, id) {
+    if (onScreen) { if (id) onScreen.observe(el); else { onScreen.unobserve(el); el.classList.remove("ns-off"); } }
     if (id && findItem("avatar", id)) {
       el.classList.add("ns-af");
       el.dataset.af = id;
@@ -1053,13 +1128,14 @@ html[data-gfv] .game-button img, html[data-gfv] .game-button .no-thumb, html[dat
     Object.keys(tabEls).forEach(k => tabEls[k].classList.toggle("active", k === state.tab));
     const top = gridEl.scrollTop;
     gridEl.textContent = "";
-    const crate = state.detail ? findCrate(state.detail) : null;
+    let crate = state.detail ? findCrate(state.detail) : null;
+    if (crate && !core.inSeason(crate)) crate = null;
     if (state.tab === "owned") { state.detail = null; gridEl.appendChild(ownedView()); }
     else if (crate) gridEl.appendChild(detailView(crate));
     else {
       state.detail = null;
       const shelf = el("div", { class: "ns-shelf" });
-      cratesOf(state.tab).forEach(c => shelf.appendChild(crateCard(c)));
+      cratesOf(state.tab).filter(c => core.inSeason(c)).forEach(c => shelf.appendChild(crateCard(c)));
       gridEl.appendChild(shelf);
     }
     gridEl.scrollTop = top;
@@ -1192,7 +1268,8 @@ html[data-gfv] .game-button img, html[data-gfv] .game-button .no-thumb, html[dat
     const again = el("button", { class: "ns-shop-btn big" });
     const price = priceOf(crate), bal = window.__ns_userCoins || 0;
     const complete = framesOf(crate).every(f => state.owned[f.id]);
-    if (complete) { again.textContent = "Crate complete ✓"; again.disabled = true; }
+    if (!core.inSeason(crate)) { again.textContent = "Back in December"; again.disabled = true; }
+    else if (complete) { again.textContent = "Crate complete ✓"; again.disabled = true; }
     else if (bal < price) { again.textContent = "Need " + (price - bal).toLocaleString() + " more"; again.disabled = true; }
     else { again.textContent = "Buy another"; again.onclick = () => { hideOpen(); doOpenCrate(crate); }; }
     ctx.btns.appendChild(again);
@@ -1218,6 +1295,7 @@ html[data-gfv] .game-button img, html[data-gfv] .game-button .no-thumb, html[dat
         insufficient: "Not enough coins",
         login: "Log in to shop",
         unknown: "Unknown crate",
+        out_of_season: "This crate returns in December",
         error: res.refundFailed ? "Something failed — check your balance and contact a mod" : "Something failed — you were not charged",
       }[res.reason] || "Could not open crate";
       showCoinToast("⚠ " + msg);
@@ -1303,6 +1381,8 @@ html[data-gfv] .game-button img, html[data-gfv] .game-button .no-thumb, html[dat
 
     addShopButton();
     applyGameFrame();
+    watchFrames();
+    window.addEventListener("ns_season", () => { if (state.open && !openCtx) render(); });
 
     // Clicking the coin badge opens the shop.
     document.addEventListener("click", e => {
