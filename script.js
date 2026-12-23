@@ -2401,6 +2401,7 @@ window.__ns_toggleGameAvailability = toggleGameAvailability;
 
     const pushedRef = db.ref("messages").push(payload);
     const msgKey = pushedRef.key;
+    pushedRef.then(pruneChat).catch(err => console.warn("[chat] prune failed:", err && err.message));
 
     // FIX: image not caught by the domain blocklist still isn't proven safe —
     // queue it for BabyFounder / chat admins to actually look at.
@@ -2429,8 +2430,38 @@ window.__ns_toggleGameAvailability = toggleGameAvailability;
     if (me() && !isEmailVerified()) { chatInput.blur(); showVerificationGate("Global Chat"); }
   });
 
+  // ── History limit ──
+  // Only the newest CHAT_KEEP messages exist. Every messages listener must use chatQuery:
+  // one unlimited listener makes Firebase download the whole history again.
+  const CHAT_KEEP = 20;
+  const chatQuery = db.ref("messages").limitToLast(CHAT_KEEP);
+
+  // Deletes up to 30 older messages (and their reactions) per call, so one send never downloads a big backlog.
+  async function pruneChat() {
+    const snap = await db.ref("messages").orderByKey().limitToLast(CHAT_KEEP + 30).once("value");
+    const keys = [];
+    snap.forEach(child => { keys.push(child.key); });
+    const updates = {};
+    keys.slice(0, -CHAT_KEEP).forEach(k => {
+      updates["messages/" + k] = null;
+      updates["chat_reactions/" + k] = null;
+    });
+    if (Object.keys(updates).length) await db.ref().update(updates);
+  }
+
+  // A message left the newest CHAT_KEEP (or was deleted): drop its row and reaction listener.
+  chatQuery.on("child_removed", snap => {
+    const row = chatMessages.querySelector(`[data-msg-key="${snap.key}"]`);
+    if (row) row.remove();
+    if (reactionListeners[snap.key]) { reactionListeners[snap.key].off(); delete reactionListeners[snap.key]; }
+    chatMessages.querySelectorAll(".chat-day-divider").forEach(d => {
+      const next = d.nextElementSibling;
+      if (next && next.classList.contains("chat-day-divider")) d.remove();
+    });
+  });
+
   // ── Live feed ──
-  db.ref("messages").limitToLast(80).on("child_added", snap => {
+  chatQuery.on("child_added", snap => {
     if (seenKeys.has(snap.key)) return;
     seenKeys.add(snap.key);
     buildMessageRow(snap);
@@ -2447,7 +2478,7 @@ window.__ns_toggleGameAvailability = toggleGameAvailability;
   });
 
   // ── Live edits ──
-  db.ref("messages").on("child_changed", snap => {
+  chatQuery.on("child_changed", snap => {
     const existing = chatMessages.querySelector(`[data-msg-key="${snap.key}"]`);
     if (!existing) return;
     const data = snap.val();
