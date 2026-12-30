@@ -43,6 +43,8 @@ const games = [
   { name: "WRONG FLOOR",          url: "https://gcode1879-arch.github.io/WRONG-FLOOR/",               category: "Horror",   image: "https://iili.io/Uj2B9Z9n.png" },
   { name: "Crown Crumble",        url: "https://gcode1879-arch.github.io/Crown-Crumble/",             category: "Sports",   image: "https://iili.io/B4rYGxrP.png" },
   { name: "Neon Rush",            url: "https://gcode1879-arch.github.io/Neon-Rush/",                 category: "Action",   image: "https://iili.io/6DdfFEUM.png" },
+  { name: "Everyday Duelist",     url: "https://gcode1879-arch.github.io/Everyday-Duelist/",          category: "Action",   image: "https://iili.io/NhMSYpyd.png" },
+  { name: "Color Match",          url: "https://gcode1879-arch.github.io/Colour-Match/",              category: "Puzzle",   image: "https://iili.io/4ZhyxyPi.png" },
 ];
 
 const defaultImg = "https://iili.io/KUgv2G2.png";
