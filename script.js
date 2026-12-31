@@ -46,6 +46,7 @@ const games = [
   { name: "Everyday Duelist",     url: "https://gcode1879-arch.github.io/Everyday-Duelist/",          category: "Action",   image: "https://iili.io/NhMSYpyd.png" },
   { name: "Color Match",          url: "https://gcode1879-arch.github.io/Colour-Match/",              category: "Puzzle",   image: "https://iili.io/4ZhyxyPi.png" },
   { name: "Tissue Takedown",      url: "https://gcode1879-arch.github.io/Tissue-Takedown/",           category: "Action",   image: "https://iili.io/H1EBFu4U.png" },
+  { name: "Puzzle Cut",           url: "https://gcode1879-arch.github.io/Puzzle-Cutter/",             category: "Puzzle",   image: "https://iili.io/bp6qTWDX.png" },
 ];
 
 const defaultImg = "https://iili.io/KUgv2G2.png";
