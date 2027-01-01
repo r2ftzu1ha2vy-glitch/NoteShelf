@@ -47,7 +47,7 @@ const games = [
   { name: "Color Match",          url: "https://gcode1879-arch.github.io/Colour-Match/",              category: "Puzzle",   image: "https://iili.io/4ZhyxyPi.png" },
   { name: "Tissue Takedown",      url: "https://gcode1879-arch.github.io/Tissue-Takedown/",           category: "Action",   image: "https://iili.io/H1EBFu4U.png" },
   { name: "Puzzle Cutter",        url: "https://gcode1879-arch.github.io/Puzzle-Cutter/",             category: "Puzzle",   image: "https://iili.io/bp6qTWDX.png" },
-  { name: "Puzzle Cutter",        url: "https://r2ftzu1ha2vy-glitch.github.io/Chessdoku/",            category: "Puzzle",   image: "https://iili.io/4ogxQFr9.png" },
+  { name: "Chessdoku",            url: "https://r2ftzu1ha2vy-glitch.github.io/Chessdoku/",            category: "Puzzle",   image: "https://iili.io/4ogxQFr9.png" },
 ];
 
 const defaultImg = "https://iili.io/KUgv2G2.png";
